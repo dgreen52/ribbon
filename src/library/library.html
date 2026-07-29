@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="library.css" />
+    <title>My library · Ribbon</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M7 2h10v20l-5-4-5 4z" fill="#8c2f39" />
+          <path d="M7 2h10v3H7z" fill="#b6505a" />
+        </svg>
+        <div>
+          <h1>My library</h1>
+          <p class="sub">Saved works, notes and reading progress — stored only on this device.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="io-msg" id="ioMsg" hidden></span>
+        <button class="ghost" id="importJson">Import backup</button>
+        <button class="ghost" id="exportJson">Export backup</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden />
+      </div>
+    </header>
+
+    <div id="locked" class="locked-panel" hidden>
+      <h2>Your library is a Ribbon Pro feature</h2>
+      <p>Open Ribbon and start your free trial to save works with private notes, reading status and progress — all stored on this device.</p>
+    </div>
+
+    <main id="app" hidden>
+      <div class="controls">
+        <input type="search" id="search" placeholder="Search title, author, fandom, note…" />
+        <div class="tabs" id="tabs">
+          <button data-status="all" class="is-active">All</button>
+          <button data-status="reading">Reading</button>
+          <button data-status="toread">To read</button>
+          <button data-status="finished">Finished</button>
+        </div>
+        <select id="sort">
+          <option value="recent">Recently read</option>
+          <option value="added">Recently added</option>
+          <option value="title">Title A–Z</option>
+          <option value="words">Longest</option>
+        </select>
+      </div>
+
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p>Nothing here yet.</p>
+        <p class="sub">Open a work on AO3 and press <strong>Save</strong> in the corner toolbar.</p>
+      </div>
+    </main>
+
+    <template id="cardTpl">
+      <article class="work">
+        <div class="work-progress"><span></span></div>
+        <h3 class="work-title"><a target="_blank" rel="noopener"></a></h3>
+        <p class="work-by"></p>
+        <p class="work-fandoms"></p>
+        <div class="work-row">
+          <select class="work-status">
+            <option value="toread">To read</option>
+            <option value="reading">Reading</option>
+            <option value="finished">Finished</option>
+          </select>
+          <span class="work-words"></span>
+        </div>
+        <textarea class="work-note" placeholder="Private note — thoughts, where you stopped, why you saved it…"></textarea>
+        <div class="work-foot">
+          <span class="work-saved"></span>
+          <button class="work-remove">Remove</button>
+        </div>
+      </article>
+    </template>
+
+    <button class="lib-launcher" id="settingsBtn" title="Open Ribbon" aria-label="Open Ribbon">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2h10v20l-5-4-5 4z" fill="#fff" /><path d="M7 2h10v3H7z" fill="rgba(255,255,255,0.55)" /></svg>
+    </button>
+
+    <script src="../lib/ExtPay.js"></script>
+    <script src="../lib/storage.js"></script>
+    <script src="../lib/licensing.js"></script>
+    <script src="library.js"></script>
+  </body>
+</html>

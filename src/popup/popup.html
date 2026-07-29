@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Ribbon</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wordmark">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M7 2h10v20l-5-4-5 4z" fill="#8c2f39" />
+          <path d="M7 2h10v3H7z" fill="#b6505a" />
+        </svg>
+        <div>
+          <h1>Ribbon</h1>
+          <p class="tagline">a reading companion for AO3</p>
+        </div>
+      </div>
+      <span class="badge" id="proBadge" hidden>Pro</span>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Reading</h2>
+
+        <div class="field">
+          <label>Theme</label>
+          <div class="swatches" id="swatches">
+            <button class="swatch" data-theme="paper" style="--c:#f5efe3" title="Paper"></button>
+            <button class="swatch" data-theme="sepia" style="--c:#ece0c8" title="Sepia"></button>
+            <button class="swatch" data-theme="dusk" style="--c:#2b2d33" title="Dusk"></button>
+            <button class="swatch" data-theme="midnight" style="--c:#141519" title="Midnight"></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fontFamily">Typeface</label>
+          <select id="fontFamily">
+            <option value="default">AO3 default</option>
+            <option value="serif">Serif (Georgia)</option>
+            <option value="sans">Sans (system)</option>
+            <option value="dyslexic">OpenDyslexic</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fontSize">Text size <span class="val" id="fontSizeVal"></span></label>
+          <input type="range" id="fontSize" min="80" max="160" step="5" />
+        </div>
+        <div class="field">
+          <label for="lineHeight">Line spacing <span class="val" id="lineHeightVal"></span></label>
+          <input type="range" id="lineHeight" min="120" max="220" step="5" />
+        </div>
+        <div class="field">
+          <label for="measure">Line width <span class="val" id="measureVal"></span></label>
+          <input type="range" id="measure" min="0" max="60" step="2" />
+        </div>
+
+        <label class="toggle"><input type="checkbox" id="enableReaderStyling" /><span>Apply reading theme</span></label>
+        <label class="toggle"><input type="checkbox" id="showProgressBar" /><span>Show progress bar</span></label>
+        <label class="toggle"><input type="checkbox" id="autoResume" /><span>Offer to resume where I left off</span></label>
+        <label class="toggle"><input type="checkbox" id="nsfwFilter" /><span>NSFW filter <span class="sub-note">redact slurs &amp; SA/trigger words</span></span></label>
+      </section>
+
+      <section class="card" id="filtersCard">
+        <h2>Mute filters <span class="pro-tag">Pro</span></h2>
+        <p class="hint">Hide works on listings by trope, fandom or author. <code>*</code> works as a wildcard.</p>
+
+        <div class="chips-group">
+          <label>Tags / tropes</label>
+          <div class="chips" data-list="tags"><input type="text" placeholder="e.g. Major Character Death" /></div>
+        </div>
+        <div class="chips-group">
+          <label>Fandoms</label>
+          <div class="chips" data-list="fandoms"><input type="text" placeholder="e.g. *Marvel*" /></div>
+        </div>
+        <div class="chips-group">
+          <label>Authors</label>
+          <div class="chips" data-list="authors"><input type="text" placeholder="username" /></div>
+        </div>
+        <div class="chips-group">
+          <label>Mask words in the text <span class="sub-note">shown as ****, click to reveal</span></label>
+          <div class="chips" data-list="words"><input type="text" placeholder="e.g. a slur or a trigger word" /></div>
+        </div>
+        <div class="lock-veil" id="filtersVeil" hidden>
+          <p>Mute filters are part of Ribbon Pro.</p>
+        </div>
+      </section>
+
+      <section class="card actions-row">
+        <button class="ghost" id="openLibrary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>
+          My library
+        </button>
+      </section>
+
+      <section class="card pro" id="proCard">
+        <div id="proLocked">
+          <h2>Ribbon Pro</h2>
+          <p class="hint">Library &amp; notes, highlighter, mute filters, custom word masking, and EPUB export.</p>
+          <div class="pro-cta">
+            <button id="trialBtn" class="cta-primary">Start 1-month free trial</button>
+            <button id="buyBtn" class="cta-secondary">Get Pro — $4.99</button>
+          </div>
+          <p class="trial-note" id="trialNote" hidden></p>
+        </div>
+        <div id="proUnlocked" hidden>
+          <h2 id="proHeading">Pro is active <span class="check">✓</span></h2>
+          <p class="hint" id="proSub">Thank you for supporting Ribbon.</p>
+          <button class="ghost small" id="manageBtn">Manage</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Ribbon 1.0 · unaffiliated with AO3/OTW</span>
+    </footer>
+
+    <script src="../lib/ExtPay.js"></script>
+    <script src="../lib/storage.js"></script>
+    <script src="../lib/licensing.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

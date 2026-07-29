@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Ribbon — reading companion for AO3",
+  "short_name": "Ribbon",
+  "version": "1.0.0",
+  "description": "Resume where you left off, theme the reader to taste, hide tropes you don't want, and keep private notes. For Archive of Our Own.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://archiveofourown.org/*", "https://extensionpay.com/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Ribbon",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://archiveofourown.org/*"],
+      "js": [
+        "src/lib/ExtPay.js",
+        "src/lib/ao3.js",
+        "src/lib/storage.js",
+        "src/lib/licensing.js",
+        "src/lib/epub.js",
+        "src/content/reader.js",
+        "src/content/blocklist.js",
+        "src/content/launcher.js"
+      ],
+      "css": ["src/content/reader.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://extensionpay.com/*"],
+      "js": ["src/lib/ExtPay.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/library/library.html"],
+      "matches": ["https://archiveofourown.org/*"]
+    }
+  ]
+}
